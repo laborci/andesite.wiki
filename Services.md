@@ -41,7 +41,7 @@ Bármilyen szervízként értelmezhető, azaz automatikusan példányosítható 
 
 ## Mágikus Service()
 
-Kódban a szervizek példányosítása kényelmes a konstruktoron keresztül. De ez nem mindig kivitelezhető, ekkor használjuk a `ServiceContainer::get` metódusát. Ez viszonylag kényelmetlen, hiszen az IDE a szerviz nevéből még nem tudja, hogy ott milyen osztályt kaptunk vissza, azaz a programozást ki kell egészíteni annotációkkal.
+Kódban a szervizek példányosítása kényelmes a konstruktoron keresztül. De ez nem mindig kivitelezhető, ekkor használjuk a `ServiceContainer::get` metódusát. Ez viszonylag kényelmetlen, hiszen az IDE a szerviz nevéből még nem tudja, hogy ott milyen osztály példányát kaptunk vissza, azaz a programozást ki kell egészíteni annotációkkal.
 
 ```php
 /** @var \Andesite\Core\Env\Env $env */
@@ -55,3 +55,7 @@ public static function Service(): self
 ```
 
 Ezen a módon ugyanúgy függőségeivel együtt tudod elkérni a szervízt - függetlenül attól, hogy azt korábban regisztráltad e, vagy sem - és megkapod annak példányát, viszont oly módon, hogy az IDE is pontosan tudja, hogy milyen osztályt kértél/kaptál.
+
+```php
+Env::Service()->get('sys.domain');
+```
