@@ -1,6 +1,6 @@
 # Module
 
-Modulok konfigurálható singleton objektumok, amiket a rendszer használ. Te is írhatsz, sőt írni is fogsz modulokat! A modulok viselkedését a konfiguráción `/etc/ini` keresztül tudod definiálni.
+Modulok konfigurálható singleton objektumok, amiket a rendszer használ. Te is írhatsz, sőt írni is fogsz modulokat! A modulok viselkedését a konfiguráción `/etc/ini` keresztül tudod definiálni. A modulok mind az `Andesite\Core\Module\Module` osztályból származnak.
 
 ## Aliasok
 
@@ -95,7 +95,7 @@ protected function load(ConnectionFactory $factory, AttachmentRepository $attach
 
 Amennyiben a modulnak van run metódusa, akkor a rendszer - az összes modul betöltése után - meghívja azt is. A run metódusban a modul szintén megkapja a konfigurációs tömböt.
 
-## ModulManager
+## ModuleManager
 
 ### add
 ```php
@@ -119,3 +119,11 @@ public static function get($moduleName, $loaded = true): ?Module
 ```
 
 Egy modult tudsz a neve (nem aliasa) alapján elkérni a menedzsertől. Alapvetően csak a betöltött modulokat adja vissza, de ha a második paraméter false, akkor a még `load` fázison át nem esett modulokat is megkaphatod.
+
+## Module
+
+A modulok rendelkeznek egy statikus `Module` metódussal, amivel a saját példányukat tudják visszaadni, sok esetben ez kényelmesebb, mint a `ModuleManager::get` hiszen tipusosan adja vissza a modult, így nem kell típus annotációt írni ahhoz, hogy az IDE is követni tudja a kódot.
+
+```php
+public static function Module($loaded = true): ?self
+```
