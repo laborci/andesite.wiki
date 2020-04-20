@@ -11,12 +11,13 @@ Alapesetben a root állomány az `env.yml` fájl. Ez tartalmazza az alábbi kulc
 # andesite env
 
 loader @: config/loader # különböző rendszer konfigurációk betöltője
-app @: app/config # az applikációd konfigurációja
+app @: app/config # az applikációd saját konfigurációja
 sys:
   devmode: true # fejleszőti mód bekapcsolva
   domain: yoursite.test # az alkalmazásod fő domainje
   timezone: Europe/Budapest # timezone
   language: hu # az alkalmazásod nyelve
+customize @: config/customize # saját cli commandok importálása, adatbázis beállítás, stb...
 ```
 
 ## Loader
@@ -32,4 +33,3 @@ cli/sys.module.configs @: module/cli-module-configs/* # cli modulok konfiguráci
 /sys.startup @: ~module/startup-modules # a book után azonnal betöltendő modulok
 /sys.modules @: ~module/base-modules # mindenképpen a missionnel együtt betöltendő modulok
 ```
-
