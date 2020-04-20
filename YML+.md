@@ -48,7 +48,7 @@ Amennyiben egy kucs `/` jelet tartalmaz, akkor az értékét nem a fa adott pont
 
 ```yaml
 path:
-	root\sys-root: /data/htdocs/
+  root\sys-root: /data/htdocs/
 ```
 ```php
 [
@@ -65,8 +65,8 @@ Amennyiben `~` jelre végződik a kulcs, akkor az értékében levő kifejezést
 
 ```yaml
 path:
-	root: /data/htdocs/
-	public ~: path.root + "public/"
+  root: /data/htdocs/
+  public ~: path.root + "public/"
 ```
 ```php
 [
@@ -83,8 +83,8 @@ Amennyiben `~` jel található a kulcsban, akkor a `~` utáni részét a kulcsna
 
 ```yaml
 path:
-	root: /data/htdocs/
-	public ~path.root: public/
+  root: /data/htdocs/
+  public ~path.root: public/
 ```
 ```php
 [
